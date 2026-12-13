@@ -16,3 +16,10 @@ export const legalTitles: Record<LegalKey, Record<Lang, string>> = {
   privacy: { nl: 'Privacyverklaring', en: 'Privacy statement' },
   cookies: { nl: 'Cookiebeleid', en: 'Cookie policy' },
 };
+
+export const legalDescriptions: Record<LegalKey, Record<Lang, string>> = {
+  terms: { nl: 'De algemene voorwaarden van Domeinloket voor het registreren en beheren van domeinnamen.', en: 'The general terms and conditions of Domeinloket for registering and managing domain names.' },
+  'registration-terms': { nl: 'De bijzondere voorwaarden voor domeinregistratie bij Domeinloket: registrantgegevens, verlenging en overdracht.', en: 'The special terms for domain registration at Domeinloket: registrant details, renewal and transfer.' },
+  privacy: { nl: 'Hoe Domeinloket omgaat met je persoonsgegevens: welke gegevens we bewaren, waarom en hoe lang.', en: 'How Domeinloket handles your personal data: what we keep, why and for how long.' },
+  cookies: { nl: 'Welke cookies Domeinloket gebruikt en waarom.', en: 'Which cookies Domeinloket uses and why.' },
+};

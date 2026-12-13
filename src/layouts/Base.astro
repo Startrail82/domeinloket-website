@@ -7,13 +7,41 @@ import { legalSlugs, legalKeys, legalTitles } from '../i18n/legal';
 import { company, brand } from '../data/company';
 import Logo from '../components/Logo.astro';
 
-interface Props { lang: Lang; title: string; description: string; slug?: string; slugs?: Record<Lang, string>; }
-const { lang, title, description, slug = '', slugs } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; slug?: string; slugs?: Record<Lang, string>; noindex?: boolean; }
+const { lang, title, description, slug = '', slugs, noindex = false } = Astro.props;
 const slugFor = (l: Lang) => (slugs ? slugs[l] : slug);
 const ui = t(lang);
 const other: Lang = lang === 'nl' ? 'en' : 'nl';
 const canonical = new URL(path(lang, slug), Astro.site);
 const current = Astro.url.pathname;
+const fullTitle = `${title} | ${brand.name}`;
+const ogImage = new URL('/og-image.png', Astro.site);
+const locales: Record<Lang, string> = { nl: 'nl_BE', en: 'en_GB' };
+const isHome = slug === '';
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': new URL('/#organization', Astro.site).href,
+      name: brand.name,
+      legalName: company.name,
+      url: new URL('/', Astro.site).href,
+      logo: new URL('/logo.png', Astro.site).href,
+      email: company.email,
+      vatID: company.vatNumber,
+      address: { '@type': 'PostalAddress', streetAddress: company.street, postalCode: company.postalCity.split(' ')[0], addressLocality: company.postalCity.split(' ').slice(1).join(' '), addressCountry: 'BE' },
+    },
+    ...(isHome ? [{
+      '@type': 'WebSite',
+      '@id': new URL('/#website', Astro.site).href,
+      url: new URL('/', Astro.site).href,
+      name: brand.name,
+      inLanguage: languages,
+      publisher: { '@id': new URL('/#organization', Astro.site).href },
+    }] : []),
+  ],
+};
 const items = [
   { slug: '', label: ui.nav.home },
   { slug: 'faq', label: ui.nav.faq },
@@ -27,18 +55,32 @@ const items = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | {brand.name}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <link rel="canonical" href={canonical} />
     {languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(path(l, slugFor(l)), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(path('nl', slugFor('nl')), Astro.site)} />
     <slot name="head" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:title" content={title} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:locale" content={locales[lang]} />
+    <meta property="og:locale:alternate" content={locales[other]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={brand.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     <meta name="theme-color" content="#2457d6" />
   </head>
   <body>
