@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { languages, type Lang } from '../../i18n/ui';
-import { legalSlugs, legalKeys, legalTitles } from '../../i18n/legal';
+import { legalSlugs, legalKeys, legalTitles, legalDescriptions } from '../../i18n/legal';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) =>
@@ -17,7 +17,7 @@ const { Content } = await render(entry);
 const slug = legalSlugs[key][lang];
 const slugs = { nl: legalSlugs[key].nl, en: legalSlugs[key].en };
 ---
-<Base lang={lang} title={legalTitles[key][lang]} description={legalTitles[key][lang]} slug={slug} slugs={slugs}>
+<Base lang={lang} title={legalTitles[key][lang]} description={legalDescriptions[key][lang]} slug={slug} slugs={slugs}>
   <div class="wrap page legal">
     <Content />
   </div>

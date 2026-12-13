@@ -15,7 +15,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'nl', locales: { nl: 'nl-BE', en: 'en' } },
+      i18n: { defaultLocale: 'nl', locales: { nl: 'nl', en: 'en' } },
     }),
   ],
 });
