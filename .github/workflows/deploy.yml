@@ -43,7 +43,7 @@ jobs:
           printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
       - name: Uploaden naar de webroot
         run: |
-          rsync -az --delete \
+          rsync -az --delete --exclude='/prijzen.json' \
             -e "ssh -i ~/.ssh/id_deploy -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             dist/ "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:${{ vars.DEPLOY_WEB_PATH }}/"
       - name: Rooktest
