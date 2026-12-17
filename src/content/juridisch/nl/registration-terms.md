@@ -4,7 +4,7 @@
 Deze voorwaarden gelden naast de algemene voorwaarden voor elke registratie, verlenging en overdracht van een domeinnaam.
 
 ## 2. Regels van het register
-Elke extensie heeft een register met eigen regels, bijvoorbeeld voor wie een naam mag registreren, welke gegevens nodig zijn en hoe geschillen worden opgelost. Je aanvaardt de regels van het register van de extensie die je kiest. Wij maken de belangrijkste regels per extensie zichtbaar bij het bestellen.
+Elke extensie heeft een register met eigen regels, bijvoorbeeld voor wie een naam mag registreren, welke gegevens nodig zijn en hoe geschillen worden opgelost. Je aanvaardt de regels van het register van de extensie die je kiest, en je aanvaardt dat het register of onze leverancier die regels ook rechtstreeks tegenover jou kan toepassen. Je houdt je ook aan ons gebruiksbeleid. Je vrijwaart ons voor schade of vorderingen die voortvloeien uit een schending van die regels. Wij maken de belangrijkste regels per extensie zichtbaar bij het bestellen.
 
 ## 3. Geen eigendom
 Een domeinnaam wordt niet gekocht maar voor een periode gehuurd. Er is geen recht op een naam zolang die niet effectief is geregistreerd.
