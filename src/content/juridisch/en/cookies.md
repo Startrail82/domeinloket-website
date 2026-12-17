@@ -1,15 +1,18 @@
 # Cookie policy
 
-## Which cookies we use
-This app uses only necessary cookies:
-- A session cookie, to keep you logged in and keep your cart.
-- A security cookie (XSRF), to protect requests against abuse.
-- A language preference, if you choose one.
+## Necessary cookies
+This website works without necessary cookies. We store your cookie choice in your browser storage (localStorage), not in a cookie.
 
-These cookies need no consent. We use no tracking or advertising cookies in the app and place no third-party advertising or analytics cookies.
+## Analytics cookies (Google Analytics)
+With your consent we use Google Analytics 4 (Google Ireland Limited) to measure how the website is used, such as pages visited and where visitors come from. For this, Google places the cookies `_ga` and `_ga_<id>`, which stay valid for up to two years. The data is statistical and we only use it to improve the website. We use no advertising cookies and no personalised advertising.
 
-## Managing cookies
-You can delete or block cookies in your browser settings. Without the necessary cookies you cannot log in.
+Without your consent we do not load Google Analytics, place no analytics cookies and send no data to Google. The consent state defaults to denied (Google Consent Mode v2).
 
-## The public website
-The public website may have its own cookie policy.
+## Changing or withdrawing your choice
+On your first visit we ask for your choice in the cookie banner. You can change or withdraw it at any time with the Cookie settings link at the bottom of every page. You can also delete or block cookies in your browser settings.
+
+## The app
+For the customer portal at app.domeinloket.be, the cookie policy of the app applies.
+
+## Contact
+Questions about cookies or privacy? See our privacy statement or get in touch via the contact page.

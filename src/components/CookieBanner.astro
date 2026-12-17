@@ -1,0 +1,103 @@
+---
+import { path, type Lang } from '../i18n/ui';
+import { legalSlugs } from '../i18n/legal';
+import { gaMeasurementId } from '../data/analytics';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const text = {
+  nl: {
+    title: 'Cookies en statistieken',
+    body: 'We gebruiken Google Analytics om te meten hoe de site gebruikt wordt, zodat we hem kunnen verbeteren. Dat gebeurt enkel als je akkoord gaat. Zonder jouw akkoord plaatsen we geen analysecookies en sturen we niets naar Google.',
+    policy: 'Lees het cookiebeleid',
+    accept: 'Alles accepteren',
+    reject: 'Alleen noodzakelijke',
+    label: 'Cookievoorkeuren',
+  },
+  en: {
+    title: 'Cookies and statistics',
+    body: 'We use Google Analytics to measure how the site is used, so we can improve it. This only happens if you agree. Without your consent we place no analytics cookies and send nothing to Google.',
+    policy: 'Read the cookie policy',
+    accept: 'Accept all',
+    reject: 'Necessary only',
+    label: 'Cookie preferences',
+  },
+}[lang];
+const policyHref = path(lang, legalSlugs.cookies[lang]);
+---
+{gaMeasurementId && (
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-live="polite" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-text">
+        <strong id="cookie-title">{text.title}</strong>
+        <p>{text.body} <a href={policyHref}>{text.policy}</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-ghost" data-consent="denied">{text.reject}</button>
+        <button type="button" class="btn btn-accent" data-consent="granted">{text.accept}</button>
+      </div>
+    </div>
+  </div>
+)}
+{gaMeasurementId && <script is:inline define:vars={{ gaId: gaMeasurementId }}>
+  (function () {
+    var KEY = 'dl_consent_v1';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    // Consent Mode v2: alles standaard geweigerd, nog voor er iets geladen wordt.
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: 'denied', wait_for_update: 500
+    });
+    var loaded = false;
+    function loadGa() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', gaId);
+    }
+    function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function apply(choice) {
+      if (choice === 'granted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        loadGa();
+      } else {
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        // Intrekken: opruimen van eerder geplaatste GA-cookies.
+        if (loaded) {
+          document.cookie.split(';').forEach(function (c) {
+            var n = c.split('=')[0].trim();
+            if (n === '_ga' || n.indexOf('_ga_') === 0) {
+              document.cookie = n + '=; Max-Age=0; path=/; domain=' + location.hostname.replace(/^www\./, '.');
+              document.cookie = n + '=; Max-Age=0; path=/';
+            }
+          });
+        }
+      }
+    }
+    var banner = document.getElementById('cookie-banner');
+    function show() { if (banner) { banner.hidden = false; var b = banner.querySelector('button'); } }
+    var saved = read();
+    if (saved === 'granted' || saved === 'denied') apply(saved); else show();
+    if (banner) banner.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-consent]');
+      if (!btn) return;
+      var choice = btn.getAttribute('data-consent');
+      try { localStorage.setItem(KEY, choice); } catch (err) {}
+      banner.hidden = true;
+      apply(choice);
+      if (choice === 'denied' && loaded) location.reload();
+    });
+    // Link in de footer om de keuze later aan te passen.
+    document.addEventListener('click', function (e) {
+      var l = e.target.closest && e.target.closest('[data-cookie-settings]');
+      if (!l) return;
+      e.preventDefault();
+      show();
+    });
+  })();
+</script>}

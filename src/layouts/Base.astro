@@ -6,6 +6,8 @@ import { t, path, languages, type Lang } from '../i18n/ui';
 import { legalSlugs, legalKeys, legalTitles } from '../i18n/legal';
 import { company, brand } from '../data/company';
 import Logo from '../components/Logo.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { gaMeasurementId } from '../data/analytics';
 
 interface Props { lang: Lang; title: string; description: string; slug?: string; slugs?: Record<Lang, string>; noindex?: boolean; }
 const { lang, title, description, slug = '', slugs, noindex = false } = Astro.props;
@@ -103,11 +105,13 @@ const items = [
         <div class="links">
           {legalKeys.map((k) => <a href={path(lang, legalSlugs[k][lang])}>{legalTitles[k][lang]}</a>)}
           <a href={path(lang, 'contact')}>{ui.nav.contact}</a>
+          {gaMeasurementId && <a href="#cookie-instellingen" data-cookie-settings>{lang === 'nl' ? 'Cookie-instellingen' : 'Cookie settings'}</a>}
         </div>
         <p class="small">
           &copy; {new Date().getFullYear()} {brand.name} {ui.footer.tradeName} {company.name}, {ui.footer.vat} {company.vatNumber}. {ui.footer.rights}
         </p>
       </div>
     </footer>
+    <CookieBanner lang={lang} />
   </body>
 </html>
