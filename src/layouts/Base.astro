@@ -102,6 +102,7 @@ const items = [
       <div class="wrap">
         <div class="links">
           {legalKeys.map((k) => <a href={path(lang, legalSlugs[k][lang])}>{legalTitles[k][lang]}</a>)}
+          <a href={path(lang, 'contact')}>{ui.nav.contact}</a>
         </div>
         <p class="small">
           &copy; {new Date().getFullYear()} {brand.name} {ui.footer.tradeName} {company.name}, {ui.footer.vat} {company.vatNumber}. {ui.footer.rights}
