@@ -103,3 +103,12 @@ details div { padding: 0 20px 6px; }
 /* knop in het blauwe blok: wit op donkergroen (genoeg contrast voor witte tekst) */
 .cta .btn-accent { background: var(--green-deep); color: #fff; }
 .cta .btn-accent:hover { background: #086b49; color: #fff; }
+
+/* Cookiebanner */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(18, 40, 75, .18); max-width: 880px; margin: 0 auto; }
+.cookie-banner[hidden] { display: none; }
+.cookie-inner { display: flex; gap: 20px; align-items: center; padding: 18px 20px; flex-wrap: wrap; }
+.cookie-text { flex: 1 1 360px; }
+.cookie-text strong { font-family: var(--font-display); color: var(--ink); }
+.cookie-text p { margin: 6px 0 0; font-size: .95rem; color: var(--muted); }
+.cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }

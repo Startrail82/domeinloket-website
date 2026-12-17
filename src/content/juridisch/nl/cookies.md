@@ -1,15 +1,18 @@
 # Cookiebeleid
 
-## Welke cookies gebruiken wij
-Deze app gebruikt enkel noodzakelijke cookies:
-- Een sessiecookie, om je ingelogd te houden en je winkelwagen te bewaren.
-- Een beveiligingscookie (XSRF), om aanvragen tegen misbruik te beschermen.
-- Een taalvoorkeur, als je die kiest.
+## Noodzakelijke cookies
+Deze website werkt zonder noodzakelijke cookies. Je keuze over cookies bewaren we in de opslag van je browser (localStorage), niet in een cookie.
 
-Voor deze cookies is geen toestemming nodig. Wij gebruiken in de app geen cookies voor tracking of reclame en plaatsen geen advertentie- of analysecookies van derden.
+## Analysecookies (Google Analytics)
+Met jouw toestemming gebruiken we Google Analytics 4 (Google Ireland Limited) om te meten hoe de website gebruikt wordt, zoals bezochte pagina's en de herkomst van bezoekers. Daarvoor plaatst Google de cookies `_ga` en `_ga_<id>`, die tot twee jaar geldig blijven. De gegevens zijn statistisch en we gebruiken ze enkel om de website te verbeteren. We gebruiken geen advertentiecookies en geen gepersonaliseerde reclame.
 
-## Cookies beheren
-Je kan cookies verwijderen of blokkeren in je browserinstellingen. Zonder de noodzakelijke cookies kan je niet inloggen.
+Zonder jouw toestemming laden we Google Analytics niet, plaatsen we geen analysecookies en sturen we geen gegevens naar Google. De toestemmingsstand staat standaard op geweigerd (Google Consent Mode v2).
 
-## De publieke website
-De publieke website kan een eigen cookiebeleid hebben.
+## Je keuze wijzigen of intrekken
+Bij je eerste bezoek vragen we je keuze via de cookiebanner. Je kan die altijd wijzigen of intrekken met de link Cookie-instellingen onderaan elke pagina. Je kan cookies ook verwijderen of blokkeren in je browserinstellingen.
+
+## De app
+Voor het klantenportaal op app.domeinloket.be geldt het cookiebeleid van de app.
+
+## Contact
+Vragen over cookies of privacy? Bekijk onze privacyverklaring of neem contact op via de contactpagina.
