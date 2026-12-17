@@ -38,7 +38,7 @@ De home toont de prijzen uit `prijzen.json` in de webroot. Dat bestand komt niet
 De uitrol zet `scripts/prijzen-ophalen.sh` zelf in `/data/sites/web/bluelightone/prijzen-cron/` op de hosting. Eenmalig voeg je enkel deze nachtelijke cron toe (SSH-crontab):
 
 ```
-0 3 * * * /bin/sh /data/sites/web/bluelightone/prijzen-cron/prijzen-ophalen.sh /data/sites/web/bluelightone/subsites/www.domeinloket.be >> /data/sites/web/bluelightone/prijzen-cron/log.txt 2>&1
+0 3 * * * /bin/sh /data/sites/web/bluelightone/prijzen-cron/prijzen-ophalen.sh /data/sites/web/bluelightone/subsites/domeinloket.be >> /data/sites/web/bluelightone/prijzen-cron/log.txt 2>&1
 ```
 
 Handmatig testen: voer het script met dezelfde twee argumenten uit. Mislukt het ophalen, dan blijft het vorige `prijzen.json` staan.
