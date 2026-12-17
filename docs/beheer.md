@@ -35,7 +35,7 @@ Na de upload test de workflow of `/nl/`, `/en/` en `/nl/contact/` antwoorden met
 
 De home toont de prijzen uit `prijzen.json` in de webroot. Dat bestand komt niet uit GitHub: een nachtelijke taak op de hosting haalt het uit de publieke feed van de app (`/api/public/v1/prijzen`). De site rekent zelf nooit prijzen uit. Zonder `prijzen.json` toont de site "prijs volgt". De uitrol (rsync) laat `prijzen.json` met rust.
 
-Eenmalig instellen op de hosting (SSH): kopieer `scripts/prijzen-ophalen.sh` naar een map buiten de webroot, bijvoorbeeld `~/prijzen-cron/`, en zet een nachtelijke cron:
+De uitrol zet `scripts/prijzen-ophalen.sh` zelf in `~/prijzen-cron/` op de hosting. Eenmalig voeg je enkel deze nachtelijke cron toe (SSH-crontab):
 
 ```
 0 3 * * * /bin/sh $HOME/prijzen-cron/prijzen-ophalen.sh $HOME/subsites/www.domeinloket.be >> $HOME/prijzen-cron/log.txt 2>&1

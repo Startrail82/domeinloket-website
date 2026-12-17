@@ -31,6 +31,7 @@ jobs:
     # Er is enkel een productie-omgeving (geen staging voor de website).
     environment: production
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: dist
@@ -46,6 +47,13 @@ jobs:
           rsync -az --delete --exclude='/prijzen.json' \
             -e "ssh -i ~/.ssh/id_deploy -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             dist/ "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:${{ vars.DEPLOY_WEB_PATH }}/"
+      - name: Prijsscript naar de hosting zetten
+        run: |
+          ssh -i ~/.ssh/id_deploy -o UserKnownHostsFile=$HOME/.ssh/known_hosts \
+            "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}" "mkdir -p prijzen-cron"
+          rsync -az \
+            -e "ssh -i ~/.ssh/id_deploy -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            scripts/prijzen-ophalen.sh "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:prijzen-cron/"
       - name: Rooktest
         run: |
           for p in /nl/ /en/ /nl/contact/; do
