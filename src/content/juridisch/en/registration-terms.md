@@ -4,7 +4,7 @@
 These terms apply alongside the general terms to every registration, renewal and transfer of a domain name.
 
 ## 2. Registry rules
-Every extension has a registry with its own rules, for example on who may register a name, which details are needed and how disputes are resolved. You accept the rules of the registry of the extension you choose. We show the most important rules per extension when you order.
+Every extension has a registry with its own rules, for example on who may register a name, which details are needed and how disputes are resolved. You accept the rules of the registry of the extension you choose, and you accept that the registry or our supplier may apply those rules directly to you. You also comply with our acceptable use policy. You indemnify us against damage or claims arising from a breach of those rules. We show the most important rules per extension when you order.
 
 ## 3. No ownership
 A domain name is not bought but rented for a period. There is no right to a name until it is actually registered.
