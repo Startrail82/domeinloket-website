@@ -41,10 +41,30 @@ const exts = ['.be', '.com', '.eu', '.nl'];
       <div class="stack">
         <h2>{h.extH}</h2>
         <div class="grid g4">
-          {exts.map((e) => <div class="card stat"><b>{e}</b><span>{h.extPrice}</span></div>)}
+          {exts.map((e) => <div class="card stat" data-ext={e.slice(1)}><b>{e}</b><span data-price>{h.extPrice}</span></div>)}
         </div>
-        <p class="hint">{h.extNote}</p>
+        <p class="hint" data-ext-note>{h.extNote}</p>
       </div>
+
+      <script is:inline define:vars={{ renewLabel: h.extRenew, noteLive: h.extNoteLive }}>
+        // Prijzen komen uit prijzen.json, dat een nachtelijke taak op de hosting uit de app ophaalt.
+        fetch('/prijzen.json', { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !Array.isArray(d.tlds)) return;
+            var fmt = function (n) { return n.toLocaleString('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR'; };
+            var any = false;
+            d.tlds.forEach(function (t) {
+              var card = document.querySelector('[data-ext="' + t.tld + '"] [data-price]');
+              if (!card || !t.register) return;
+              card.textContent = fmt(t.register.incl_btw) + (t.renew ? ' (' + renewLabel + ' ' + fmt(t.renew.incl_btw) + ')' : '');
+              any = true;
+            });
+            var note = document.querySelector('[data-ext-note]');
+            if (any && note) note.textContent = noteLive;
+          })
+          .catch(function () {});
+      </script>
 
       <div class="cta">
         <div><h2>{h.ctaH}</h2><p>{h.ctaP}</p></div>
