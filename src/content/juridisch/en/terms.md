@@ -25,7 +25,7 @@ A domain name is registered for a fixed period. You are responsible for renewing
 The holder is the person or company registered as holder. If you register a domain for someone else, you declare that you are authorised to act on behalf of that holder. You keep the holder details correct.
 
 ## 9. Acceptable use
-You do not use the service for infringement of third-party rights, phishing, malware, spam or other unlawful activity. If we suspect abuse, or on order of a competent authority, we may suspend a domain name or account, and inform you where the law allows.
+Our acceptable use policy (AUP) applies to the use of our services and forms part of these terms. You do not use the service for infringement of third-party rights, phishing, malware, spam or other unlawful activity. If we suspect abuse, or on order of a competent authority, we may suspend a domain name or account, and inform you where the law allows.
 
 ## 10. Availability and liability
 We do our best to provide a reliable service but cannot guarantee uninterrupted availability. We depend on our suppliers and the registries. Our liability is limited to the amount you paid for the order concerned, except in case of intent or gross negligence, and unless the law does not allow it.
