@@ -25,7 +25,7 @@ Een domeinnaam wordt geregistreerd voor een vaste periode. Je bent zelf verantwo
 De houder is de persoon of het bedrijf dat als houder wordt geregistreerd. Registreer je een domein voor iemand anders, dan verklaar je gemachtigd te zijn om namens die houder te handelen. Je zorgt dat de houdergegevens juist blijven.
 
 ## 9. Toegelaten gebruik
-Je gebruikt de dienst niet voor inbreuken op rechten van derden, phishing, malware, spam of andere onwettige activiteiten. Wij kunnen bij vermoeden van misbruik of op bevel van een bevoegde instantie een domeinnaam of account opschorten, en je daarover informeren waar de wet dat toelaat.
+Voor het gebruik van onze diensten geldt ons gebruiksbeleid (Acceptable Use Policy), dat deel uitmaakt van deze voorwaarden. Je gebruikt de dienst niet voor inbreuken op rechten van derden, phishing, malware, spam of andere onwettige activiteiten. Wij kunnen bij vermoeden van misbruik of op bevel van een bevoegde instantie een domeinnaam of account opschorten, en je daarover informeren waar de wet dat toelaat.
 
 ## 10. Beschikbaarheid en aansprakelijkheid
 Wij doen ons best voor een betrouwbare dienst, maar kunnen geen ononderbroken beschikbaarheid garanderen. Wij hangen af van onze leveranciers en van de registers. Onze aansprakelijkheid is beperkt tot het bedrag dat je voor de betrokken bestelling betaalde, behalve bij opzet of zware fout, en behalve wanneer de wet dat niet toelaat.
