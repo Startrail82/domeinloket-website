@@ -112,3 +112,8 @@ details div { padding: 0 20px 6px; }
 .cookie-text strong { font-family: var(--font-display); color: var(--ink); }
 .cookie-text p { margin: 6px 0 0; font-size: .95rem; color: var(--muted); }
 .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Promoties op de prijskaartjes: enkel zichtbaar als de prijsfeed een promo bevat */
+.promo-old { color: var(--muted); }
+.promo-now { color: var(--green-deep); font-weight: 700; }
+.promo-until { display: inline-block; margin-top: 4px; font-weight: 600; color: var(--green-deep); }
