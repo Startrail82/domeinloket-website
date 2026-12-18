@@ -46,7 +46,7 @@ const exts = ['.be', '.com', '.eu', '.nl'];
         <p class="hint" data-ext-note>{h.extNote}</p>
       </div>
 
-      <script is:inline define:vars={{ renewLabel: h.extRenew, noteLive: h.extNoteLive }}>
+      <script is:inline define:vars={{ renewLabel: h.extRenew, noteLive: h.extNoteLive, promoUntil: h.promoUntil, promoRenewLabel: h.promoRenew, locale: lang === 'en' ? 'en-BE' : 'nl-BE' }}>
         // Prijzen komen uit prijzen.json, dat een nachtelijke taak op de hosting uit de app ophaalt.
         fetch('/prijzen.json', { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -57,7 +57,33 @@ const exts = ['.be', '.com', '.eu', '.nl'];
             d.tlds.forEach(function (t) {
               var card = document.querySelector('[data-ext="' + t.tld + '"] [data-price]');
               if (!card || !t.register) return;
-              card.textContent = fmt(t.register.incl_btw) + (t.renew ? ' (' + renewLabel + ' ' + fmt(t.renew.incl_btw) + ')' : '');
+              var p = t.promo && typeof t.promo === 'object' ? t.promo : null;
+              var pr = p && p.register ? p.register : null;
+              var prn = p && p.renew ? p.renew : null;
+              var day = function (iso) { return new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long' }); };
+              card.textContent = '';
+              if (pr) {
+                var old = document.createElement('s');
+                old.className = 'promo-old';
+                old.textContent = fmt(pr.normal_incl_btw);
+                var now = document.createElement('strong');
+                now.className = 'promo-now';
+                now.textContent = fmt(pr.incl_btw);
+                card.appendChild(old);
+                card.appendChild(document.createTextNode(' '));
+                card.appendChild(now);
+              } else {
+                card.appendChild(document.createTextNode(fmt(t.register.incl_btw)));
+              }
+              var rn = prn ? prn.incl_btw : (t.renew ? t.renew.incl_btw : null);
+              if (rn !== null) card.appendChild(document.createTextNode(' (' + renewLabel + ' ' + fmt(rn) + ')'));
+              if (pr || prn) {
+                var tag = document.createElement('small');
+                tag.className = 'promo-until';
+                tag.textContent = (pr ? promoUntil + ' ' + day(pr.ends_on) : promoRenewLabel + ' ' + promoUntil + ' ' + day(prn.ends_on));
+                card.appendChild(document.createElement('br'));
+                card.appendChild(tag);
+              }
               any = true;
             });
             var note = document.querySelector('[data-ext-note]');
