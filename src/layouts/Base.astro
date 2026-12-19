@@ -2,7 +2,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
-import { t, path, languages, type Lang } from '../i18n/ui';
+import { t, path, languages, appUrl, type Lang } from '../i18n/ui';
 import { legalSlugs, legalKeys, legalTitles } from '../i18n/legal';
 import { company, brand } from '../data/company';
 import Logo from '../components/Logo.astro';
@@ -105,6 +105,7 @@ const items = [
         <div class="links">
           {legalKeys.map((k) => <a href={path(lang, legalSlugs[k][lang])}>{legalTitles[k][lang]}</a>)}
           <a href={path(lang, 'contact')}>{ui.nav.contact}</a>
+          <a href={`${appUrl}/misbruik-melden`}>{lang === 'nl' ? 'Misbruik melden' : 'Report abuse'}</a>
           {gaMeasurementId && <a href="#cookie-instellingen" data-cookie-settings>{lang === 'nl' ? 'Cookie-instellingen' : 'Cookie settings'}</a>}
         </div>
         <p class="small">
