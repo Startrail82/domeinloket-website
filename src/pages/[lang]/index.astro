@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
-import { t, path, languages, type Lang } from '../../i18n/ui';
+import { t, path, languages, appUrl, type Lang } from '../../i18n/ui';
 export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const h = t(lang).home;
@@ -15,12 +15,12 @@ const exts = ['.be', '.com', '.eu', '.nl'];
         <span class="eyebrow">{h.eyebrow}</span>
         <h1 set:html={h.h1} />
         <p>{h.lead}</p>
-        <form class="search" role="search" onsubmit="return false">
+        <form class="search" role="search" method="get" action={`${appUrl}/domeinen/zoeken`}>
           <label class="skip" for="q">{h.searchLabel}</label>
-          <input class="input" id="q" type="text" disabled placeholder={h.searchPlaceholder} aria-describedby="q-hint" />
-          <button class="btn btn-accent" type="button" disabled>{h.searchButton}</button>
+          <input class="input" id="q" name="q" type="text" required placeholder={h.searchPlaceholder} aria-describedby="q-hint" />
+          <button class="btn btn-accent" type="submit">{h.searchButton}</button>
         </form>
-        <p class="hint" id="q-hint" style="margin:0"><span class="pill warn">{h.badge}</span> {h.searchSoon} <a href={path(lang, 'faq')}>{h.faqLink}</a></p>
+        <p class="hint" id="q-hint" style="margin:0">{h.searchSoon} <a href={`${appUrl}/login`}>{lang === 'nl' ? 'Naar de app' : 'Go to the app'}</a> - <a href={path(lang, 'faq')}>{h.faqLink}</a></p>
       </div>
 
       <div class="grid g3">
