@@ -31,6 +31,11 @@ a { color: var(--blue); }
 .tabs a { font: 600 .95rem var(--font-body); color: var(--muted); padding: 8px 14px; border-radius: 999px; text-decoration: none; }
 .tabs a[aria-current='page'] { background: var(--blue-tint); color: var(--blue-deep); }
 .tabs a:hover { color: var(--ink); }
+.tabs .nav-btn { font-weight: 700; padding: 8px 18px; border: 2px solid transparent; margin-left: 4px; }
+.tabs .nav-login { background: transparent; border-color: var(--blue); color: var(--blue-deep); }
+.tabs .nav-login:hover { background: var(--blue-tint); color: var(--blue-deep); }
+.tabs .nav-register { background: var(--green); color: #04281b; }
+.tabs .nav-register:hover { background: var(--green-deep); color: #fff; }
 .tabs .lang { border: 1px solid var(--line); font-size: .8rem; padding: 5px 11px; }
 
 /* knoppen en velden */

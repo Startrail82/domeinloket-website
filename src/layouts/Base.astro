@@ -96,6 +96,8 @@ const items = [
         <nav class="tabs" aria-label="Hoofdmenu">
           {items.map((i) => <a href={path(lang, i.slug)} aria-current={current === path(lang, i.slug) ? 'page' : undefined}>{i.label}</a>)}
           <a class="lang" href={path(other, slugFor(other))} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+          <a class="nav-btn nav-login" href={`${appUrl}/login`}>{lang === 'nl' ? 'Aanmelden' : 'Sign in'}</a>
+          <a class="nav-btn nav-register" href={`${appUrl}/register`}>{lang === 'nl' ? 'Registreren' : 'Register'}</a>
         </nav>
       </div>
     </header>
