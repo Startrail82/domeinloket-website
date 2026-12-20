@@ -55,7 +55,11 @@ a { color: var(--blue); }
 .g4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .stat b { display: block; font: 700 2rem var(--font-display); }
+.ext-name { display: block; color: var(--muted); font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
 .stat span { color: var(--muted); font-size: .92rem; }
+.stat .ext-price { display: block; color: var(--ink); font: 700 1.9rem/1.15 var(--font-display); }
+.stat .ext-price .promo-old { display: inline-block; font: 400 .95rem var(--font-body); }
+.stat .ext-price .promo-until { font: 600 .85rem var(--font-body); }
 
 .view { padding: 36px 0 64px; }
 
