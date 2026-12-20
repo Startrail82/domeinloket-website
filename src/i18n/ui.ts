@@ -10,7 +10,7 @@ export const ui = {
       title: 'Domeinnamen aan eerlijke prijzen',
       description: 'Domeinnamen zoeken, registreren en beheren aan eerlijke prijzen, zonder lokprijzen of verrassingen bij de verlenging. Nu beschikbaar.',
       badge: 'Nu open',
-      eyebrow: 'Domeinnamen voor particulieren, kmo's en ondernemingen',
+      eyebrow: 'Domeinnamen voor particulieren, kmo\'s en ondernemingen',
       h1: 'Jouw domeinnaam, aan een <em>eerlijke prijs</em>',
       lead: 'Zoek, registreer en beheer je domeinnaam zonder lokprijzen en zonder verrassingen bij de verlenging. Zoek je naam en registreer in een paar stappen.',
       searchLabel: 'Zoek je domeinnaam',
