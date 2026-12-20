@@ -20,7 +20,7 @@ const exts = ['.be', '.com', '.eu', '.nl'];
           <input class="input" id="q" name="q" type="text" required placeholder={h.searchPlaceholder} aria-describedby="q-hint" />
           <button class="btn btn-accent" type="submit">{h.searchButton}</button>
         </form>
-        <p class="hint" id="q-hint" style="margin:0">{h.searchSoon} <a href={`${appUrl}/login`}>{lang === 'nl' ? 'Naar de app' : 'Go to the app'}</a> - <a href={path(lang, 'faq')}>{h.faqLink}</a></p>
+        <p class="hint" id="q-hint" style="margin:0">{h.searchSoon} <a href={`${appUrl}/login`}>{lang === 'nl' ? 'Inloggen' : 'Sign in'}</a> - <a href={path(lang, 'faq')}>{h.faqLink}</a></p>
       </div>
 
       <div class="grid g3">
