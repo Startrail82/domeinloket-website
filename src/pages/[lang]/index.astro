@@ -41,12 +41,12 @@ const exts = ['.be', '.com', '.eu', '.nl'];
       <div class="stack">
         <h2>{h.extH}</h2>
         <div class="grid g4">
-          {exts.map((e) => <div class="card stat" data-ext={e.slice(1)}><b>{e}</b><span data-price>{h.extPrice}</span></div>)}
+          {exts.map((e) => <div class="card stat" data-ext={e.slice(1)}><small class="ext-name">{e}</small><span data-price class="ext-price">{h.extPrice}</span></div>)}
         </div>
         <p class="hint" data-ext-note>{h.extNote}</p>
       </div>
 
-      <script is:inline define:vars={{ renewLabel: h.extRenew, noteLive: h.extNoteLive, promoUntil: h.promoUntil, promoRenewLabel: h.promoRenew, locale: lang === 'en' ? 'en-BE' : 'nl-BE' }}>
+      <script is:inline define:vars={{ noteLive: h.extNoteLive, promoUntil: h.promoUntil, locale: lang === 'en' ? 'en-BE' : 'nl-BE' }}>
         // Prijzen komen uit prijzen.json, dat een nachtelijke taak op de hosting uit de app ophaalt.
         fetch('/prijzen.json', { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -59,7 +59,6 @@ const exts = ['.be', '.com', '.eu', '.nl'];
               if (!card || !t.register) return;
               var p = t.promo && typeof t.promo === 'object' ? t.promo : null;
               var pr = p && p.register ? p.register : null;
-              var prn = p && p.renew ? p.renew : null;
               var day = function (iso) { return new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long' }); };
               card.textContent = '';
               if (pr) {
@@ -69,18 +68,16 @@ const exts = ['.be', '.com', '.eu', '.nl'];
                 var now = document.createElement('strong');
                 now.className = 'promo-now';
                 now.textContent = fmt(pr.incl_btw);
-                card.appendChild(old);
-                card.appendChild(document.createTextNode(' '));
                 card.appendChild(now);
+                card.appendChild(document.createElement('br'));
+                card.appendChild(old);
               } else {
                 card.appendChild(document.createTextNode(fmt(t.register.incl_btw)));
               }
-              var rn = prn ? prn.incl_btw : (t.renew ? t.renew.incl_btw : null);
-              if (rn !== null) card.appendChild(document.createTextNode(' (' + renewLabel + ' ' + fmt(rn) + ')'));
-              if (pr || prn) {
+              if (pr) {
                 var tag = document.createElement('small');
                 tag.className = 'promo-until';
-                tag.textContent = (pr ? promoUntil + ' ' + day(pr.ends_on) : promoRenewLabel + ' ' + promoUntil + ' ' + day(prn.ends_on));
+                tag.textContent = promoUntil + ' ' + day(pr.ends_on);
                 card.appendChild(document.createElement('br'));
                 card.appendChild(tag);
               }
