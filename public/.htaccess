@@ -9,6 +9,9 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://www.domeinloket.be/$1 [R=301,L]
 
+# De root gaat server-side naar de standaardtaal (geen tussenpagina met witte flits)
+RewriteRule ^$ /nl/ [R=302,L]
+
 # Veiligheidskoppen
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
