@@ -39,7 +39,7 @@ You make sure the holder details and your contact details are accurate, complete
 ## 8. Preventing and reporting abuse
 You take reasonable measures to prevent abuse of your account and domains: strong passwords, MFA, timely security updates of your websites, and removing harmful content immediately when you discover it.
 
-Do you want to report abuse, for example phishing or malware on a domain name registered with us? Use our abuse form: [https://app.domeinloket.be/misbruik-melden](https://app.domeinloket.be/misbruik-melden). You will also find the link as "Report abuse" in the footer of our app. State the domain name, your email address and the clearest possible description, preferably with evidence (such as a link, a screenshot or the full headers of an email). We investigate every report. To protect your privacy and that of the holder, we only release the holder's details where the law allows or requires it. We cannot always tell you the outcome.
+Do you want to report abuse, for example phishing or malware on a domain name registered with us? Use our abuse form: [https://app.domeinloket.be/misbruik-melden](https://app.domeinloket.be/misbruik-melden?lang=en). You will also find the link as "Report abuse" in the footer of our app. State the domain name, your email address and the clearest possible description, preferably with evidence (such as a link, a screenshot or the full headers of an email). We investigate every report. To protect your privacy and that of the holder, we only release the holder's details where the law allows or requires it. We cannot always tell you the outcome.
 
 You cooperate with abuse investigations. If you receive a report from us, you respond within five working days and take the necessary measures immediately.
 
