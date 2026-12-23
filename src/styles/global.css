@@ -117,8 +117,8 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .assets { display: flex; flex-direction: column; gap: 26px; }
 .assets h3 { font-size: 1.2rem; margin-bottom: 4px; }
 .deep p { color: var(--on-deep); max-width: 52ch; }
-.questions { border-top: 2px solid var(--ink); }
 .questions details { border-bottom: 1px solid #c9d7ef; }
+.questions details:first-child summary { padding-top: 0; }
 .questions summary { padding: 18px 0; font-weight: 600; cursor: pointer; }
 .questions details p { color: var(--muted); padding-bottom: 16px; }
 .questions > a { display: inline-flex; align-items: center; min-height: 56px; font-weight: 600; }
