@@ -1,6 +1,6 @@
 # General terms and conditions
 
-Version 2.0
+Version 2.0 - in force from 23 December 2026
 
 ## 1. Who we are and what we mean
 1.1 Domeinloket is a service of Blue Light One CommV, Weverstraat 100A, 2531 Boechout, Belgium, company and VAT number BE 0756.980.971 ("we", "us"). Contact: domeinloket@domeinloket.be.

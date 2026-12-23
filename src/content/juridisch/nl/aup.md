@@ -1,6 +1,6 @@
 # Gebruiksbeleid (Acceptable Use Policy)
 
-Versie 2.0
+Versie 2.0 - van toepassing vanaf 23 december 2026
 
 Dit gebruiksbeleid maakt deel uit van de algemene voorwaarden van Domeinloket. Het legt uit wat je wel en niet mag doen met onze diensten, wat wij van je verwachten en wat wij doen bij misbruik.
 

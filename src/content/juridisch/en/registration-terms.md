@@ -1,6 +1,6 @@
 # Special terms for domain registration
 
-Version 2.0
+Version 2.0 - in force from 23 December 2026
 
 ## 1. Application
 1.1 These terms apply in addition to the general terms and conditions and the acceptable use policy to every registration, renewal, transfer, change of holder, restore and any management of a domain name through Domeinloket. The definitions in the general terms also apply here.

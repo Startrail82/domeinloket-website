@@ -1,6 +1,6 @@
 # Cookie policy
 
-Version 2.0
+Version 2.0 - in force from 23 December 2026
 
 This policy applies to the website www.domeinloket.be and to the control panel at app.domeinloket.be. Controller: Blue Light One CommV, Weverstraat 100A, 2531 Boechout, Belgium (see the privacy statement).
 

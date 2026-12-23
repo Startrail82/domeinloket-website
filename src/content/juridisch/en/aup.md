@@ -1,6 +1,6 @@
 # Acceptable Use Policy
 
-Version 2.0
+Version 2.0 - in force from 23 December 2026
 
 This acceptable use policy is part of the general terms and conditions of Domeinloket. It explains what you may and may not do with our services, what we expect from you and what we do in case of abuse.
 

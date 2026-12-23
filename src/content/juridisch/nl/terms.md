@@ -1,6 +1,6 @@
 # Algemene voorwaarden
 
-Versie 2.0
+Versie 2.0 - van toepassing vanaf 23 december 2026
 
 ## 1. Wie zijn wij en wat bedoelen wij
 1.1 Domeinloket is een dienst van Blue Light One CommV, Weverstraat 100A, 2531 Boechout, België, ondernemingsnummer en btw-nummer BE 0756.980.971 ("wij", "ons"). Contact: domeinloket@domeinloket.be.

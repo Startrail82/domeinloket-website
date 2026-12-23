@@ -1,6 +1,6 @@
 # Cookiebeleid
 
-Versie 2.0
+Versie 2.0 - van toepassing vanaf 23 december 2026
 
 Dit beleid geldt voor de website www.domeinloket.be en voor het beheerscherm op app.domeinloket.be. Verantwoordelijke: Blue Light One CommV, Weverstraat 100A, 2531 Boechout (zie de privacyverklaring).
 

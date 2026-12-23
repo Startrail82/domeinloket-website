@@ -1,6 +1,6 @@
 # Bijzondere voorwaarden domeinregistratie
 
-Versie 2.0
+Versie 2.0 - van toepassing vanaf 23 december 2026
 
 ## 1. Toepassing
 1.1 Deze voorwaarden gelden naast de algemene voorwaarden en het gebruiksbeleid voor elke registratie, verlenging, overdracht, houderwijziging, herstel en elk beheer van een domeinnaam via Domeinloket. De begrippen uit de algemene voorwaarden gelden ook hier.

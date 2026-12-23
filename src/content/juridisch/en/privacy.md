@@ -1,6 +1,6 @@
 # Privacy statement
 
-Version 2.0
+Version 2.0 - in force from 23 December 2026
 
 ## 1. Who is responsible
 Blue Light One CommV, Weverstraat 100A, 2531 Boechout, Belgium, company number BE 0756.980.971, is the controller of the personal data we process through Domeinloket (the website www.domeinloket.be and the control panel at app.domeinloket.be). Contact for everything about privacy: domeinloket@domeinloket.be. We have not appointed a data protection officer, because the law does not require us to.
