@@ -6,16 +6,17 @@ const lang = Astro.params.lang as Lang;
 const a = t(lang).about;
 ---
 <Base lang={lang} title={a.title} description={a.description} slug="over-ons">
-  <div class="wrap page">
-    <h1>{a.h1}</h1>
-    <p class="lead">{a.lead}</p>
+  <div class="page-head"><h1>{a.h1}</h1><p class="lead">{a.lead}</p></div>
+  <div class="page about">
     {a.sections.map((sec) => (
-      <section class="about-block">
+      <section>
         <h2>{sec.h}</h2>
-        {'p' in sec && sec.p.map((x) => <p>{x}</p>)}
-        {'list' in sec && <ul class="promise">{sec.list.map((x) => <li>{x}</li>)}</ul>}
+        <div class="flow">
+          {'p' in sec && sec.p.map((x) => <p>{x}</p>)}
+          {'list' in sec && <ul class="checks">{sec.list.map((x) => <li>{x}</li>)}</ul>}
+        </div>
       </section>
     ))}
-    <p><a href={path(lang, 'faq')}>{a.faqText}</a></p>
+    <section><a href={path(lang, 'faq')}>{a.faqText}</a></section>
   </div>
 </Base>

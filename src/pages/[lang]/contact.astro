@@ -7,11 +7,10 @@ const lang = Astro.params.lang as Lang;
 const c = t(lang).contact;
 ---
 <Base lang={lang} title={c.title} description={c.description} slug="contact">
-  <div class="wrap page">
-    <h1>{c.h1}</h1>
-    <p class="lead">{c.lead}</p>
+  <div class="page-head"><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
+  <div class="page flow">
     <p>{c.p}</p>
-    <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
+    <a class="mail" href={`mailto:${company.email}`}>{company.email}</a>
     <p class="hint">{c.vat}: {company.vatNumber}</p>
   </div>
 </Base>

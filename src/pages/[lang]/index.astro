@@ -1,98 +1,108 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Logo from '../../components/Logo.astro';
-import { t, path, languages, appUrl, type Lang } from '../../i18n/ui';
+import PriceTable from '../../components/PriceTable.astro';
+import { t, path, languages, appUrl, priceSlugs, type Lang } from '../../i18n/ui';
+import { company } from '../../data/company';
 export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const h = t(lang).home;
-const exts = ['.be', '.com', '.eu', '.nl'];
+const { home: h, example: x, faq } = t(lang);
+const dates = ['14/03/2027', '02/06/2027', '09/01/2027'];
+const records = [
+  ['A', '@', '192.0.2.10'],
+  ['CNAME', 'www', x.names[0]],
+  ['MX', '@', `10 mail.${x.names[0]}`],
+  ['TXT', '@', 'v=spf1 mx -all'],
+];
+// Vragen uit de veelgestelde vragen die ook op de home staan: verlengprijs, eerlijke prijzen, promoties, registreren.
+const questions = [2, 6, 4, 5].map((i) => faq.items[i]);
 ---
 <Base lang={lang} title={h.title} description={h.description}>
-  <div class="wrap view">
-    <div class="stack" style="gap:32px">
-      <div class="hero">
-        <Logo class="hero-art" size={260} id="hero" />
-        <span class="eyebrow">{h.eyebrow}</span>
-        <h1 set:html={h.h1} />
-        <p>{h.lead}</p>
-        <form class="search" role="search" method="get" action={`${appUrl}/domeinen/zoeken`}>
-          <label class="skip" for="q">{h.searchLabel}</label>
-          <input class="input" id="q" name="q" type="text" required placeholder={h.searchPlaceholder} aria-describedby="q-hint" />
-          <button class="btn btn-accent" type="submit">{h.searchButton}</button>
-        </form>
-        <p class="hint" id="q-hint" style="margin:0">{h.searchSoon} <a href={`${appUrl}/login`}>{lang === 'nl' ? 'Inloggen' : 'Sign in'}</a> - <a href={path(lang, 'faq')}>{h.faqLink}</a></p>
-      </div>
-
-      <div class="grid g3">
-        {h.cards.map((c) => (
-          <div class="card stack" style="gap:6px">
-            <h3>{c.t}</h3>
-            <p>{c.p}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="stack">
-        <h2>{h.whyH}</h2>
-        <p class="lead" style="margin:0">{h.whyP}</p>
-        <div class="card"><ul class="promise">{h.promise.map((p) => <li>{p}</li>)}</ul></div>
-      </div>
-
-      <div class="stack">
-        <h2>{h.extH}</h2>
-        <div class="grid g4">
-          {exts.map((e) => <div class="card stat" data-ext={e.slice(1)}><small class="ext-name">{e}</small><span data-price class="ext-price">{h.extPrice}</span></div>)}
-        </div>
-        <p class="hint" data-ext-note>{h.extNote}</p>
-      </div>
-
-      <script is:inline define:vars={{ noteLive: h.extNoteLive, promoUntil: h.promoUntil, locale: lang === 'en' ? 'en-BE' : 'nl-BE' }}>
-        // Prijzen komen uit prijzen.json, dat een nachtelijke taak op de hosting uit de app ophaalt.
-        fetch('/prijzen.json', { cache: 'no-cache' })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || !Array.isArray(d.tlds)) return;
-            var fmt = function (n) { return n.toLocaleString('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR'; };
-            var any = false;
-            d.tlds.forEach(function (t) {
-              var card = document.querySelector('[data-ext="' + t.tld + '"] [data-price]');
-              if (!card || !t.register) return;
-              var p = t.promo && typeof t.promo === 'object' ? t.promo : null;
-              var pr = p && p.register ? p.register : null;
-              var day = function (iso) { return new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long' }); };
-              card.textContent = '';
-              if (pr) {
-                var old = document.createElement('s');
-                old.className = 'promo-old';
-                old.textContent = fmt(pr.normal_incl_btw);
-                var now = document.createElement('strong');
-                now.className = 'promo-now';
-                now.textContent = fmt(pr.incl_btw);
-                card.appendChild(now);
-                card.appendChild(document.createElement('br'));
-                card.appendChild(old);
-              } else {
-                card.appendChild(document.createTextNode(fmt(t.register.incl_btw)));
-              }
-              if (pr) {
-                var tag = document.createElement('small');
-                tag.className = 'promo-until';
-                tag.textContent = promoUntil + ' ' + day(pr.ends_on);
-                card.appendChild(document.createElement('br'));
-                card.appendChild(tag);
-              }
-              any = true;
-            });
-            var note = document.querySelector('[data-ext-note]');
-            if (any && note) note.textContent = noteLive;
-          })
-          .catch(function () {});
-      </script>
-
-      <div class="cta">
-        <div><h2>{h.ctaH}</h2><p>{h.ctaP}</p></div>
-        <a class="btn btn-accent" href={path(lang, 'faq')}>{h.ctaBtn}</a>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{h.h1}</h1>
+      <p class="lead">{h.lead}</p>
+      <form class="search" role="search" method="get" action={`${appUrl}/domeinen/zoeken`}>
+        <label for="q">{h.searchLabel}</label>
+        <input class="input" id="q" name="q" type="text" required placeholder={h.searchPlaceholder} autocapitalize="none" spellcheck="false" />
+        <button class="btn btn-accent" type="submit">{h.searchButton}</button>
+      </form>
+      <p class="quick" data-quick hidden>
+        {['be', 'com', 'eu'].map((e) => <span data-tld={e}><b>.{e}</b> <span></span></span>)}
+        <span>{h.quickNote}</span>
+      </p>
+    </div>
+    <div class="hero-art">
+      <svg aria-hidden="true" viewBox="0 0 600 600" preserveAspectRatio="none">
+        <path d="M150 0H600V600H150L0 300z" fill="#173C99" />
+        <path d="M390 0H600V600H390L240 300z" fill="#2457D6" />
+        <path d="M560 0H600V600H560L410 300z" fill="#14B37D" />
+      </svg>
+      <div class="window">
+        <div class="window-bar"><span>{x.title}</span><small>{x.label}</small></div>
+        <table>
+          <thead><tr>{x.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {x.names.map((name, i) => (
+              <tr><th scope="row">{name}</th><td>{dates[i]}</td><td><span class:list={['tag', { soon: i === 2 }]}>{i === 2 ? x.soon : x.active}</span></td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="window-foot">{x.renews}</div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="band split">
+    <div class="flow">
+      <h2 data-title-alt={h.priceHPromo}>{h.priceH}</h2>
+      {h.priceP.map((p) => <p>{p}</p>)}
+      <a class="btn btn-ghost" href={path(lang, priceSlugs[lang])}>{h.priceBtn}</a>
+    </div>
+    <div>
+      <PriceTable lang={lang} tlds={['be', 'nl', 'eu', 'com', 'net', 'org']} />
+      <p class="hint">{t(lang).prices.noteShort}</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <h2>{h.howH}</h2>
+    <div class="steps">{h.steps.map((s) => <div><h3>{s.t}</h3><p>{s.p}</p></div>)}</div>
+  </section>
+
+  <section class="band deep split mid" id="beheerscherm">
+    <div class="window">
+      <div class="window-bar"><span>{x.dnsTitle}</span><small>{x.label}</small></div>
+      <table>
+        <thead><tr>{x.dnsCols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>{records.map((r) => <tr>{r.map((v) => <td class="mono">{v}</td>)}</tr>)}</tbody>
+      </table>
+      <div class="window-foot"><span>{x.saved}</span><b>{x.restore}</b></div>
+    </div>
+    <div class="assets">
+      <h2>{h.manageH}</h2>
+      {h.manage.map((m) => <div><h3>{m.t}</h3><p>{m.p}</p></div>)}
+    </div>
+  </section>
+
+  <section class="band split mid" id="verhuizen">
+    <h2>{h.moveH}</h2>
+    <div class="flow">
+      <p>{h.moveP}</p>
+      <a class="btn btn-ghost" href={`${appUrl}/domeinen/transfers/nieuw`}>{h.moveBtn}</a>
+    </div>
+  </section>
+
+  <section class="band tint split">
+    <div class="flow">
+      <h2>{h.aboutH}</h2>
+      <p>{h.aboutP}</p>
+      <p>{h.helpP} <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+    </div>
+    <div class="questions">
+      {questions.map((q, i) => (
+        <details open={i === 0}><summary>{q.q}</summary>{q.a.map((p) => <p>{p}</p>)}</details>
+      ))}
+      <a href={path(lang, 'faq')}>{h.faqAll}</a>
+    </div>
+  </section>
 </Base>

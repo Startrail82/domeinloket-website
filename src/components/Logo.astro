@@ -1,15 +1,17 @@
 ---
 // Embleem: voorstel 7, twee chevrons (gekozen 2026-12-10). Wissel het logo enkel in dit bestand en in public/favicon.svg.
-interface Props { size?: number; id?: string; class?: string; }
-const { size = 34, class: cls } = Astro.props;
+interface Props { size?: number; onDark?: boolean; class?: string; }
+const { size = 34, onDark = false, class: cls } = Astro.props;
+const left = onDark ? '#8FB6FF' : 'url(#lgB)';
+const right = onDark ? '#3DD39C' : 'url(#lgG)';
 ---
 <svg class={cls} width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-  <defs>
+  {!onDark && <defs>
     <linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F9BFF"/><stop offset="1" stop-color="#1A3F9E"/></linearGradient>
     <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D6A0"/><stop offset="1" stop-color="#0B9466"/></linearGradient>
-  </defs>
-  <path d="M18 4 4 20 18 36v-8L10.5 20 18 12z" fill="url(#lgB)"/>
+  </defs>}
+  <path d="M18 4 4 20 18 36v-8L10.5 20 18 12z" fill={left}/>
   <path d="M18 4v8l-7.5 8L4 20z" fill="#173C99" opacity=".35"/>
-  <path d="M22 4 36 20 22 36v-8l7.5-8L22 12z" fill="url(#lgG)"/>
+  <path d="M22 4 36 20 22 36v-8l7.5-8L22 12z" fill={right}/>
   <path d="M22 36v-8l7.5-8L36 20z" fill="#0A7F57" opacity=".35"/>
 </svg>
