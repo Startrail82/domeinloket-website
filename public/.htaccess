@@ -19,7 +19,9 @@ RewriteRule ^$ /nl/ [R=302,L]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # Niet tonen in een frame van een andere site (clickjacking)
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  # Wat de pagina mag laden: enkel de eigen site, Google Fonts, Google Analytics (na toestemming) en de prijzen van het beheerscherm.
+  # Inline scripts blijven toegelaten omdat Astro kleine scripts in de pagina zelf zet. Nieuwe externe bron nodig? Voeg de host hier toe.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://app.domeinloket.be https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://app.domeinloket.be; frame-ancestors 'self'"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
