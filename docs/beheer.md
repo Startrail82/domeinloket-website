@@ -59,7 +59,7 @@ ls website-backups
 rsync -a --delete --exclude=/prijzen.json website-backups/2026-12-23_140000/ subsites/domeinloket.be/
 ```
 
-Zet daarna ook de code terug via een pull request, anders komt de nieuwe versie terug bij de volgende uitrol. De website van voor de vernieuwing van december 2026 staat in git onder de tag `voor-vernieuwing-2026-12`.
+Zet daarna ook de code terug via een pull request, anders komt de nieuwe versie terug bij de volgende uitrol. De website van voor de vernieuwing van december 2026 is commit `368c75a` op `main`.
 
 ## Domeinen en redirects
 
