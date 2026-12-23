@@ -13,7 +13,7 @@ const ld = {
 <Base lang={lang} title={f.title} description={f.description} slug="faq">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
   <div class="page-head"><h1>{f.h1}</h1><p class="lead">{f.lead}</p></div>
-  <div class="page narrow">
+  <div class="page">
     <div class="questions">
       {f.items.map((i) => (
         <details><summary>{i.q}</summary>{i.a.map((p) => <p>{p}</p>)}</details>
