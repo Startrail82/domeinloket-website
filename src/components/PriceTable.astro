@@ -1,0 +1,23 @@
+---
+// Prijzen komen uit prijzen.json, dat een nachtelijke taak op de hosting uit de app ophaalt.
+// De site rekent zelf niets uit. Zonder prijzen.json blijft "prijs volgt" staan.
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; tlds: readonly string[]; full?: boolean; }
+const { lang, tlds, full = false } = Astro.props;
+const p = t(lang).prices;
+const columns = full ? ['register', 'renew', 'transfer'] : ['register', 'renew'];
+const width = `${Math.floor(74 / columns.length)}%`;
+---
+<table class="prices" data-prices data-all={full ? '' : undefined} data-locale={lang === 'en' ? 'en-BE' : 'nl-BE'} data-promo-until={p.promoUntil}>
+  <thead>
+    <tr><th scope="col">{p.cols[0]}</th>{columns.map((_, i) => <th scope="col" style={`width:${width}`}>{p.cols[i + 1]}</th>)}</tr>
+  </thead>
+  <tbody>
+    {tlds.map((tld) => (
+      <tr data-tld={tld}><th scope="row">.{tld}</th>{columns.map((c) => <td data-price={c}>{p.pending}</td>)}</tr>
+    ))}
+  </tbody>
+</table>
+<script>
+  import '../scripts/prices';
+</script>

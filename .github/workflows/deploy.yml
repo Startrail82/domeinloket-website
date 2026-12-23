@@ -43,6 +43,20 @@ jobs:
           printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      # Kopie van de huidige site naast de webroot (niet bereikbaar via het web). De laatste 10 blijven staan.
+      - name: Vorige versie bewaren
+        run: |
+          ssh -i ~/.ssh/id_deploy -o UserKnownHostsFile=$HOME/.ssh/known_hosts \
+            "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}" 'bash -s' -- "${{ vars.DEPLOY_WEB_PATH }}" <<'EOF'
+          set -euo pipefail
+          target="website-backups/$(date +%Y-%m-%d_%H%M%S)"
+          mkdir -p website-backups
+          chmod 700 website-backups
+          cp -a "$1/." "$target"
+          test -f "$target/nl/index.html"
+          echo "Back-up gemaakt: $target"
+          ls -1d website-backups/20* | sort -r | tail -n +11 | xargs -r rm -rf --
+          EOF
       - name: Uploaden naar de webroot
         run: |
           rsync -az --delete --exclude='/prijzen.json' \
@@ -57,7 +71,7 @@ jobs:
             scripts/prijzen-ophalen.sh "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}:prijzen-cron/"
       - name: Rooktest
         run: |
-          for p in /nl/ /en/ /nl/contact/; do
+          for p in /nl/ /en/ /nl/prijzen/ /nl/contact/ /prijzen.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${{ vars.SITE_URL }}$p")
             echo "$p -> $code"
             [ "$code" = "200" ] || exit 1
