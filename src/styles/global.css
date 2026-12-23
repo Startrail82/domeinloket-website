@@ -120,14 +120,13 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .questions { border-top: 2px solid var(--ink); }
 .questions details { border-bottom: 1px solid #c9d7ef; }
 .questions summary { padding: 18px 0; font-weight: 600; cursor: pointer; }
-.questions details p { color: var(--muted); max-width: 62ch; padding-bottom: 16px; }
+.questions details p { color: var(--muted); padding-bottom: 16px; }
 .questions > a { display: inline-flex; align-items: center; min-height: 56px; font-weight: 600; }
 
 /* tekstpagina's */
 .page-head { background: var(--band); padding: clamp(48px, 6vw, 80px) var(--gutter); display: flex; flex-direction: column; gap: 18px; }
 .page-head h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
 .page { padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 96px); }
-.narrow > * { max-width: 800px; }
 .about { display: grid; gap: 0; }
 .about section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px 64px; padding: 36px 0; border-top: 1px solid var(--line); }
 .about section:first-child { border-top: 0; padding-top: 0; }
