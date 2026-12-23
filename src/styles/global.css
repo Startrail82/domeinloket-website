@@ -105,6 +105,8 @@ details div { padding: 0 20px 6px; }
 .legal h1 { font-size: 2rem; }
 .legal h2 { font-size: 1.2rem; margin-top: 1.8em; }
 .legal p, .legal li { max-width: 68ch; }
+.legal table { border-collapse: collapse; margin: 1em 0; max-width: 100%; display: block; overflow-x: auto; }
+.legal th, .legal td { border: 1px solid currentColor; border-color: rgba(128,128,128,.4); padding: .45em .7em; text-align: left; vertical-align: top; font-size: .92rem; }
 
 .about-block { margin-top: 2em; }
 .about-block h2 { font-size: 1.35rem; }
