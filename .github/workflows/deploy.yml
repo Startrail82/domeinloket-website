@@ -72,7 +72,7 @@ jobs:
       - name: Rooktest
         run: |
           for p in /nl/ /en/ /nl/prijzen/ /nl/contact/ /prijzen.json; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "${{ vars.SITE_URL }}$p")
+            code=$(curl -s --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "${{ vars.SITE_URL }}$p")
             echo "$p -> $code"
             [ "$code" = "200" ] || exit 1
           done
