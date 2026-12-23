@@ -4,7 +4,7 @@ Korte handleiding. Ze groeit mee met de site.
 
 ## Wat is dit
 
-Een statische Astro-site (nl en en). Er draait niets op de server behalve bestanden. Zoeken en registreren van domeinnamen komt later via de app; tot dan toont de home "Binnenkort beschikbaar".
+Een statische Astro-site (nl en en). Er draait niets op de server behalve bestanden. Zoeken, registreren, verhuizen en beheren gebeurt in de app; de site linkt ernaar. De kaders met het beheerscherm op de home zijn getekende voorbeelden met verzonnen namen, geen echte gegevens.
 
 ## Lokaal bekijken
 
@@ -29,11 +29,13 @@ In de GitHub Environment `production` zijn nodig:
 - Variabelen: `SITE_URL` (`https://www.domeinloket.be`, met `https://`, zonder slash op het einde), `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_WEB_PATH` (map van de webroot, relatief aan de homemap), `GA_MEASUREMENT_ID` (optioneel, GA4-meet-ID; standaard G-9WCRNXQZNN, zie `src/data/analytics.ts`)
 - Geheimen: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`
 
-Na de upload test de workflow of `/nl/`, `/en/` en `/nl/contact/` antwoorden met 200.
+Na de upload test de workflow of `/nl/`, `/en/`, `/nl/prijzen/`, `/nl/contact/` en `/prijzen.json` antwoorden met 200.
 
 ## Prijzen
 
-De home toont de prijzen uit `prijzen.json` in de webroot. Dat bestand komt niet uit GitHub: een nachtelijke taak op de hosting haalt het uit de publieke feed van de app (`/api/public/v1/prijzen`). De site rekent zelf nooit prijzen uit. Zonder `prijzen.json` toont de site "prijs volgt". De uitrol (rsync) laat `prijzen.json` met rust.
+De home en de prijspagina (`/nl/prijzen/`, `/en/prices/`) tonen de prijzen uit `prijzen.json` in de webroot. Dat bestand komt niet uit GitHub: een nachtelijke taak op de hosting haalt het uit de publieke feed van de app (`/api/public/v1/prijzen`). De site rekent zelf nooit prijzen uit. Zonder `prijzen.json` toont de site "prijs volgt". De uitrol (rsync) laat `prijzen.json` met rust.
+
+De prijspagina toont alle extensies uit de feed. De titel "Wat je het eerste jaar betaalt, betaal je ook daarna" op de home wisselt vanzelf naar een andere titel zodra registreren en verlengen voor een extensie niet evenveel kosten, bijvoorbeeld tijdens een actie.
 
 De uitrol zet `scripts/prijzen-ophalen.sh` zelf in `/data/sites/web/bluelightone/prijzen-cron/` op de hosting. Eenmalig voeg je enkel deze nachtelijke cron toe (SSH-crontab):
 
@@ -45,13 +47,19 @@ Handmatig testen: voer het script met dezelfde twee argumenten uit. Mislukt het 
 
 ## Terugdraaien
 
-Start de workflow opnieuw op een eerdere commit, of zet die commit terug via een pull request.
+Elke uitrol bewaart eerst de site die op dat moment online staat in `website-backups/<datum_tijd>` in de homemap op de hosting. Die map staat naast de webroot, dus niemand kan er via het web aan. De laatste 10 kopieen blijven staan.
 
-## Nog te doen
+Snel terugzetten via SSH, vanuit de homemap (vervang de datum door de gewenste kopie):
 
-- Domeinzoeker en bestellen: doorverwijzen naar de app zodra die live is.
-- Prijzen uit de feed van de app (komt in een latere stap).
-- Juridische links (voorwaarden, privacy, cookies) naar de app.
+```
+ls website-backups
+```
+
+```
+rsync -a --delete --exclude=/prijzen.json website-backups/2026-12-23_140000/ subsites/domeinloket.be/
+```
+
+Zet daarna ook de code terug via een pull request, anders komt de nieuwe versie terug bij de volgende uitrol. De website van voor de vernieuwing van december 2026 is commit `368c75a` op `main`.
 
 ## Domeinen en redirects
 

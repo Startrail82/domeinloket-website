@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import { t, languages, appUrl, priceSlugs, type Lang } from '../../i18n/ui';
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang, prices: priceSlugs[lang] } })); }
+const lang = Astro.params.lang as Lang;
+const { prices: p, home: h } = t(lang);
+// Volgorde van de bekendste extensies; de rest vult de prijsfeed aan.
+const tlds = ['be', 'nl', 'eu', 'com', 'net', 'org', 'vlaanderen', 'brussels'];
+---
+<Base lang={lang} title={p.title} description={p.description} slug={priceSlugs[lang]} slugs={priceSlugs}>
+  <div class="page-head"><h1>{p.h1}</h1><p class="lead">{p.lead}</p></div>
+  <div class="page split">
+    <div>
+      <PriceTable lang={lang} tlds={tlds} full />
+      <p class="hint">{p.note}</p>
+    </div>
+    <div class="flow">
+      <h2>{h.searchLabel}</h2>
+      <p>{p.more}</p>
+      <form class="search" role="search" method="get" action={`${appUrl}/domeinen/zoeken`}>
+        <label class="skip" for="q">{h.searchLabel}</label>
+        <input class="input" id="q" name="q" type="text" required placeholder={h.searchPlaceholder} autocapitalize="none" spellcheck="false" />
+        <button class="btn btn-accent" type="submit">{h.searchButton}</button>
+      </form>
+    </div>
+  </div>
+</Base>
