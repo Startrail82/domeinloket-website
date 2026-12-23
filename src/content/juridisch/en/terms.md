@@ -116,7 +116,7 @@ Version 2.0
 11.2 **You are responsible for renewing in time.** We send reminders to the email address of your account, but that is an aid and not a guarantee. Not receiving or not reading a reminder does not change your responsibility. Renew well before the expiry date: a last-minute payment or renewal may come too late.
 
 11.3 **Automatic renewal.** You can choose automatic renewal in the control panel. You thereby instruct us to order each new period for you before the expiry date and to collect the amount through the payment method you saved for that purpose (or, if you have a credit line, through your monthly statement). The following applies:
-- we announce each renewal in advance by email, with the expiry date and the amount;
+- we announce each renewal by email at the latest 28 days before the expiry date, with the expiry date, the amount and how you can stop the renewal. You cannot switch off this announcement;
 - the amount is the renewal price at the time of collection, which may differ from earlier prices;
 - we collect the amount from 7 days before the expiry date and, if a collection fails, retry a limited number of times;
 - you can switch off automatic renewal free of charge in the control panel at any time, up to 24 hours before the first collection. After that the renewal may already have been carried out;

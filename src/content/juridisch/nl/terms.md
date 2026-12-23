@@ -116,7 +116,7 @@ Versie 2.0
 11.2 **Je bent zelf verantwoordelijk om op tijd te verlengen.** Wij sturen herinneringen naar het e-mailadres van je account, maar dat is een hulpmiddel en geen garantie. Het niet ontvangen of niet lezen van een herinnering verandert niets aan je verantwoordelijkheid. Verleng ruim voor de vervaldag: een betaling of verlenging op het laatste moment kan te laat komen.
 
 11.3 **Automatisch verlengen.** Je kan in het beheerscherm kiezen voor automatisch verlengen. Je geeft ons daarmee de opdracht om elke nieuwe periode voor de vervaldag voor jou te bestellen en het bedrag te innen via het betaalmiddel dat je daarvoor bewaarde (of, als je een kredietlijn hebt, via je maandrekening). Daarbij geldt:
-- wij kondigen elke verlenging vooraf per e-mail aan, met de vervaldag en het bedrag;
+- wij kondigen elke verlenging uiterlijk 28 dagen voor de vervaldag per e-mail aan, met de vervaldag, het bedrag en hoe je de verlenging kan tegenhouden. Deze aankondiging kan je niet uitzetten;
 - het bedrag is de verlengprijs op het moment van de inning, die kan afwijken van eerdere prijzen;
 - wij innen het bedrag vanaf 7 dagen voor de vervaldag en proberen het bij een mislukte inning nog een beperkt aantal keer opnieuw;
 - je kan automatisch verlengen altijd kosteloos uitzetten in het beheerscherm, tot 24 uur voor de eerste inning. Daarna kan de verlenging al uitgevoerd zijn;
