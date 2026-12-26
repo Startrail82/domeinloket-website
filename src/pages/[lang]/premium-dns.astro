@@ -15,11 +15,24 @@ const h = t(lang).home;
     </section>
     <section>
       <h2>{p.compareH}</h2>
-      <div class="legal">
-        <table>
-          <thead><tr><th>{p.colFeature}</th><th>{p.basic}</th><th>{p.premium}</th></tr></thead>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th>{p.colFeature}</th><th>{p.basic}</th><th class="cmp-premium">{p.premium}</th></tr></thead>
           <tbody>
-            {p.rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+            {p.cmp.map((r) => (
+              <tr>
+                <th scope="row">{r.l}<details class="tip"><summary aria-label="?">?</summary><span>{r.h}</span></details></th>
+                {[r.b, r.p].map((v, i) => (
+                  <td class={i === 1 ? 'cmp-premium' : ''}>
+                    {v === true ? <span class="tick yes" role="img" aria-label={p.yes}>&#10003;</span>
+                      : v === false ? <span class="tick no" role="img" aria-label={p.no}>&#10007;</span>
+                      : r.link && i === 1 ? <a href={r.link} target="_blank" rel="noopener noreferrer">{v}</a>
+                      : v}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr class="cmp-price"><th scope="row">{p.price[0]}</th><td>{p.price[1]}</td><td class="cmp-premium">{p.price[2]}</td></tr>
           </tbody>
         </table>
       </div>

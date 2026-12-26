@@ -171,3 +171,18 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Vergelijking Basic en Premium DNS: compact, vinkjes en kruisjes, uitleg per rij zonder script */
+.cmp-wrap { overflow-x: auto; }
+.cmp { font-size: .95rem; }
+.cmp th, .cmp td { padding: .3rem .6rem; border-bottom: 1px solid var(--line, #DCE6F5); vertical-align: middle; }
+.cmp td, .cmp thead th:not(:first-child) { text-align: center; }
+.cmp .cmp-premium { background: #FFF8DD; }
+.cmp .tick { font-weight: 700; font-size: 1.05rem; line-height: 1; }
+.cmp .tick.yes { color: #0B7A53; }
+.cmp .tick.no { color: #B3261E; }
+.cmp .cmp-price td, .cmp .cmp-price th { font-size: .88rem; }
+.cmp .tip { display: inline-block; position: relative; margin-left: .35rem; vertical-align: middle; }
+.cmp .tip summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #E8F0FF; color: #173C99; font-size: .75rem; font-weight: 700; }
+.cmp .tip summary::-webkit-details-marker { display: none; }
+.cmp .tip span { position: absolute; z-index: 5; left: 0; top: 1.5rem; width: 16rem; max-width: 70vw; padding: .5rem .65rem; background: #fff; color: #12284B; border: 1px solid #DCE6F5; border-radius: 8px; box-shadow: 0 6px 18px rgba(18,40,75,.15); font-size: .85rem; font-weight: 400; text-align: left; }
