@@ -184,7 +184,11 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .premium .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
 .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .feat { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #fff; }
-.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.cmp-wrap { border: 1px solid var(--line); border-radius: 12px; } /* no overflow here: it would clip the help popups */
+.cmp thead th:first-child { border-top-left-radius: 11px; }
+.cmp thead th:last-child { border-top-right-radius: 11px; }
+.cmp tbody tr:last-child > :first-child { border-bottom-left-radius: 11px; }
+.cmp tbody tr:last-child > :last-child { border-bottom-right-radius: 11px; }
 .cmp { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 1rem; }
 .cmp th, .cmp td { padding: .7rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .cmp thead th { background: var(--band); font-weight: 700; text-align: center; }
@@ -200,10 +204,10 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .cmp .tip { display: inline-block; position: relative; margin-left: .4rem; vertical-align: middle; }
 .cmp .tip summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #E8F0FF; color: #173C99; font-size: .75rem; font-weight: 700; }
 .cmp .tip summary::-webkit-details-marker { display: none; }
-.cmp .tip span { position: absolute; z-index: 5; left: 0; top: 1.6rem; width: 16rem; max-width: 70vw; padding: .6rem .75rem; background: #fff; color: var(--ink, #12284B); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(18,40,75,.15); font-size: .88rem; font-weight: 400; text-align: left; }
+.cmp .tip span { position: absolute; z-index: 5; left: 0; top: 1.6rem; width: 16rem; max-width: calc(100vw - 3rem); padding: .6rem .75rem; background: #fff; color: var(--ink, #12284B); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(18,40,75,.15); font-size: .88rem; font-weight: 400; text-align: left; pointer-events: none; }
 @media (max-width: 600px) { .cmp th, .cmp td { padding: .5rem .4rem; font-size: .88rem; } .cmp thead th:first-child, .cmp tbody th { width: 42%; } .cmp thead th:not(:first-child), .cmp td { width: 29%; } .cmp .tip span { left: auto; right: -2rem; width: 13rem; } }
 
-/* Tooltip in the last column and price row: stay inside the scroll wrapper */
+/* Help popups: first column opens to the right, last column to the left, price row upward */
 .cmp td.cmp-premium .tip span { left: auto; right: 0; }
 .cmp .cmp-price .tip span { top: auto; bottom: 1.6rem; }
-@media (max-width: 600px) { .cmp td.cmp-premium .tip span { right: 0; width: 12rem; } }
+@media (max-width: 600px) { .cmp .tip span { right: auto; left: 0; width: 12rem; } .cmp td.cmp-premium .tip span { left: auto; right: 0; } }
