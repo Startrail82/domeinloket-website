@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, languages, appUrl, type Lang } from '../../i18n/ui';
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const p = t(lang).premiumDns;
+const h = t(lang).home;
+---
+<Base lang={lang} title={p.title} description={p.description} slug="premium-dns">
+  <div class="page-head"><h1>{p.h1}</h1><p class="lead">{p.lead}</p></div>
+  <div class="page">
+    <section>
+      <h2>{p.whatH}</h2>
+      {p.whatP.map((x) => <p>{x}</p>)}
+    </section>
+    <section>
+      <h2>{p.compareH}</h2>
+      <div class="legal">
+        <table>
+          <thead><tr><th>{p.colFeature}</th><th>{p.basic}</th><th>{p.premium}</th></tr></thead>
+          <tbody>
+            {p.rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>{p.featuresH}</h2>
+      {p.features.map((f) => <div><h3>{f.h}</h3><p>{f.p}</p></div>)}
+    </section>
+    <section>
+      <h2>{p.howH}</h2>
+      {p.how.map((x) => <p>{x}</p>)}
+      <p><a class="btn btn-accent" href={`${appUrl}/domeinen/zoeken`}>{p.cta}</a></p>
+      <p><a href={`/${lang}/faq/`}>{p.faqText}</a></p>
+    </section>
+  </div>
+</Base>
