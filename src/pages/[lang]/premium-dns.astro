@@ -26,7 +26,7 @@ const h = t(lang).home;
                   <td class={i === 1 ? 'cmp-premium' : ''}>
                     {v === true ? <span class="tick yes" role="img" aria-label={p.yes}>&#10003;</span>
                       : v === false ? <span class="tick no" role="img" aria-label={p.no}>&#10007;</span>
-                      : r.link && i === 1 ? <a href={r.link} target="_blank" rel="noopener noreferrer">{v}</a>
+                      : (r as { link?: string }).link && i === 1 ? <a href={(r as { link?: string }).link} target="_blank" rel="noopener noreferrer">{v}</a>
                       : v}
                   </td>
                 ))}
