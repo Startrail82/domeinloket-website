@@ -202,3 +202,8 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .cmp .tip summary::-webkit-details-marker { display: none; }
 .cmp .tip span { position: absolute; z-index: 5; left: 0; top: 1.6rem; width: 16rem; max-width: 70vw; padding: .6rem .75rem; background: #fff; color: var(--ink, #12284B); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(18,40,75,.15); font-size: .88rem; font-weight: 400; text-align: left; }
 @media (max-width: 600px) { .cmp th, .cmp td { padding: .5rem .4rem; font-size: .88rem; } .cmp thead th:first-child, .cmp tbody th { width: 42%; } .cmp thead th:not(:first-child), .cmp td { width: 29%; } .cmp .tip span { left: auto; right: -2rem; width: 13rem; } }
+
+/* Tooltip in the last column and price row: stay inside the scroll wrapper */
+.cmp td.cmp-premium .tip span { left: auto; right: 0; }
+.cmp .cmp-price .tip span { top: auto; bottom: 1.6rem; }
+@media (max-width: 600px) { .cmp td.cmp-premium .tip span { right: 0; width: 12rem; } }
