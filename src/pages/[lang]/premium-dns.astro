@@ -49,4 +49,18 @@ const h = t(lang).home;
       <p class="cta-row"><a class="btn btn-accent" href={`${appUrl}/domeinen/zoeken`}>{p.cta}</a> <a href={`/${lang}/faq/`}>{p.faqText}</a></p>
     </section>
   </div>
+
+<script>
+  // Only one help popup open at a time; click outside or Escape closes it.
+  const tips = Array.from(document.querySelectorAll<HTMLDetailsElement>('.cmp .tip'));
+  tips.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) tips.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+  document.addEventListener('click', (e) => {
+    tips.forEach((d) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') tips.forEach((d) => { d.open = false; });
+  });
+</script>
 </Base>
