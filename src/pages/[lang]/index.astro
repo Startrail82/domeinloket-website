@@ -93,6 +93,14 @@ const questions = [2, 6, 4, 5].map((i) => faq.items[i]);
   </section>
 
   <section class="band tint split">
+    <h2>{h.premiumH}</h2>
+    <div class="flow">
+      <p>{h.premiumP}</p>
+      <a class="btn btn-ghost" href={path(lang, 'premium-dns')}>{h.premiumBtn}</a>
+    </div>
+  </section>
+
+  <section class="band split">
     <div class="flow">
       <h2>{h.aboutH}</h2>
       <p>{h.aboutP}</p>

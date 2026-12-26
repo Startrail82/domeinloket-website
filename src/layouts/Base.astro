@@ -49,10 +49,13 @@ const items = [
   { href: path(lang, priceSlugs[lang]), label: ui.nav.prices },
   { href: `${home}#beheerscherm`, label: ui.nav.manage },
   { href: `${home}#verhuizen`, label: ui.nav.move },
+  { href: path(lang, 'premium-dns'), label: ui.nav.premiumDns },
   { href: path(lang, 'faq'), label: ui.nav.faq },
   { href: path(lang, 'over-ons'), label: ui.nav.about },
   { href: path(lang, 'contact'), label: ui.nav.contact },
 ];
+// Het bovenmenu op breed scherm blijft compact: Over ons staat in de voettekst en in het gsm-menu.
+const topItems = items.filter((i) => i.href !== path(lang, 'over-ons'));
 const loginUrl = `${appUrl}/login?lang=${lang}`;
 const registerUrl = `${appUrl}/register?lang=${lang}`;
 ---
@@ -97,7 +100,7 @@ const registerUrl = `${appUrl}/register?lang=${lang}`;
         <span>{brand.nameParts[0]}<span class="dot">{brand.nameParts[1]}</span></span>
       </a>
       <nav class="main-nav" aria-label={ui.nav.main}>
-        {items.map((i) => <a href={i.href} aria-current={current === i.href ? 'page' : undefined}>{i.label}</a>)}
+        {topItems.map((i) => <a href={i.href} aria-current={current === i.href ? 'page' : undefined}>{i.label}</a>)}
       </nav>
       <div class="top-actions">
         <a class="lang" href={path(other, slugFor(other))} hreflang={other} lang={other}>{ui.nav.other}</a>
