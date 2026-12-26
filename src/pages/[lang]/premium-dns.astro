@@ -8,7 +8,7 @@ const h = t(lang).home;
 ---
 <Base lang={lang} title={p.title} description={p.description} slug="premium-dns">
   <div class="page-head"><h1>{p.h1}</h1><p class="lead">{p.lead}</p></div>
-  <div class="page">
+  <div class="page premium">
     <section>
       <h2>{p.whatH}</h2>
       {p.whatP.map((x) => <p>{x}</p>)}
@@ -32,20 +32,21 @@ const h = t(lang).home;
                 ))}
               </tr>
             ))}
-            <tr class="cmp-price"><th scope="row">{p.price[0]}</th><td>{p.price[1]}</td><td class="cmp-premium">{p.price[2]}</td></tr>
+            <tr class="cmp-price"><th scope="row">{p.price[0]}</th><td>{p.price[1]}</td><td class="cmp-premium">{p.price[2]}<details class="tip"><summary aria-label="?">?</summary><span>{p.price[3]}</span></details></td></tr>
           </tbody>
         </table>
       </div>
     </section>
     <section>
       <h2>{p.featuresH}</h2>
-      {p.features.map((f) => <div><h3>{f.h}</h3><p>{f.p}</p></div>)}
+      <div class="feat-grid">
+        {p.features.map((f) => <div class="feat"><h3>{f.h}</h3><p>{f.p}</p></div>)}
+      </div>
     </section>
     <section>
       <h2>{p.howH}</h2>
       {p.how.map((x) => <p>{x}</p>)}
-      <p><a class="btn btn-accent" href={`${appUrl}/domeinen/zoeken`}>{p.cta}</a></p>
-      <p><a href={`/${lang}/faq/`}>{p.faqText}</a></p>
+      <p class="cta-row"><a class="btn btn-accent" href={`${appUrl}/domeinen/zoeken`}>{p.cta}</a> <a href={`/${lang}/faq/`}>{p.faqText}</a></p>
     </section>
   </div>
 </Base>

@@ -107,7 +107,7 @@ export const ui = {
       colFeature: 'Wat je krijgt',
       basic: 'Basic',
       premium: 'Premium',
-      price: ['Prijs', 'Gratis', 'Per jaar. Je ziet de prijs voor je bestelt. De eerste periode loopt tot de vervaldatum van je domein'],
+      price: ['Prijs', 'Gratis', 'Betaald, per jaar', 'Je ziet de prijs voor je bestelt. Premium eindigt op de vervaldatum van je domein, dus de eerste periode kan korter of langer zijn dan een jaar en wordt per begonnen maand aangerekend. Daarna verlengt het mee met je domein, voor een heel jaar.'],
       yes: 'Ja', no: 'Nee',
       cmp: [
         { l: 'Nameservers', b: '2', p: '8', h: 'Hoeveel nameservers je domein heeft. Meer nameservers betekent dat er altijd eentje antwoordt, ook als er een uitvalt.' },
@@ -246,7 +246,7 @@ export const ui = {
       colFeature: 'What you get',
       basic: 'Basic',
       premium: 'Premium',
-      price: ['Price', 'Free', 'Per year. You see the price before you order. The first period runs until the expiry date of your domain'],
+      price: ['Price', 'Free', 'Paid, per year', 'You see the price before you order. Premium ends on the expiry date of your domain, so the first period can be shorter or longer than a year and is charged per started month. After that it renews along with your domain, for a full year.'],
       yes: 'Yes', no: 'No',
       cmp: [
         { l: 'Nameservers', b: '2', p: '8', h: 'How many nameservers your domain has. More nameservers means one always answers, even if another fails.' },
